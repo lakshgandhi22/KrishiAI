@@ -1,0 +1,8 @@
+{
+  "name": "KrishiAI – Smart Farming Assistant",
+  "description": "Interactive 3D prototype for small farmers and Farmer Producer Organisations (FPOs) in India with crop disease diagnostics, smart irrigation, weather alerts, and FPO analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
