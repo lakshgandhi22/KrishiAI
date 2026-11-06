@@ -38,13 +38,34 @@ An interactive, front-end only 3D demonstration web application built for a coll
    - Monthly and annual billing switch.
    - 4 exact plans: FPO Standard (₹30,000/yr), Farmer Premium (₹599/yr), Institution Plan (₹1,50,000/yr), Custom Dashboard (₹50,000 one-time).
    - Prominent guarantee: *"Members of a subscribing FPO use the core service free. Free 90-day pilot available."*
-8. **FPO Cooperative Portal (`/fpo`)**:
+8. **KrishiMitra AI Voice Assistant (`/assistant`)**:
+   - Hands-free Vernacular Speech-to-Text (Microphone voice input) in Hindi (हिन्दी), Gujarati (ગુજરાતી), and English.
+   - Text-to-Speech (TTS) natural voice readout for pest management, irrigation intervals, fertilizer dosing, and crop health advice.
+   - Live Voice Call mode with animated sound wave visualizer for hands-free field use.
+   - Accessible via floating button (`AssistantFab`) on every page, modal drawer, and full-page `/assistant` view.
+9. **FPO Cooperative Portal (`/fpo`)**:
    - Real interactive charts powered by Recharts (Queries per week, disease reports by village, active member adoption).
    - Dynamic Village and Crop filters that genuinely update chart values using sample multipliers.
-9. **About & Terms (`/about`)**:
-   - Founder note by B.Tech student.
-   - 4 planned architectural horizons.
-   - Official agricultural disclaimer.
+10. **About & Terms (`/about`)**:
+    - Founder note by B.Tech student.
+    - 4 planned architectural horizons.
+    - Official agricultural disclaimer.
+
+---
+
+## 🎙️ Voice Assistant (Web Speech API)
+
+KrishiAI features an interactive, front-end only voice assistant powered entirely by the browser's native **Web Speech API**:
+- **Speech Input**: `SpeechRecognition` / `webkitSpeechRecognition`.
+- **Speech Output**: `window.speechSynthesis`.
+- **Supported Languages**: English (`en-IN`), Hindi (`hi-IN`), and Gujarati (`gu-IN`).
+- **No External API Keys**: 100% client-side execution. Zero backend, zero database, zero external AI service calls. Perfectly compatible with static hosting (Vercel, Netlify, GitHub Pages).
+- **Prepared Sample Answers**: Matches user spoken or typed queries against curated agronomic sample intents (`src/data/voiceIntents.js`) covering greetings, disease diagnosis, weather alerts, irrigation calculations, crop care tips (Cotton, Groundnut, Wheat, Tomato, Paddy), rupee pricing, and KVK expert contacts.
+- **Voice Navigation**: Speak "open weather", "open irrigation", "open disease check", "open pricing" (or their Hindi/Gujarati equivalents) to navigate instantly.
+- **Supported Browsers**:
+  - **Full Voice (Speech Recognition + TTS)**: Google Chrome (Desktop & Android), Microsoft Edge, Chromium browsers.
+  - **Fallback Mode**: Firefox, Safari, and other browsers seamlessly use the typed chat box with text-to-speech output.
+- **Privacy Guaranteed**: Voice audio is processed locally by the user's browser engine and is never recorded, saved, or uploaded to any server.
 
 ---
 

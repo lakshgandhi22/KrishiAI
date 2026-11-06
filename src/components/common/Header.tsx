@@ -19,6 +19,7 @@ export const Header: React.FC = () => {
     { to: '/weather', label: t.navWeather },
     { to: '/irrigation', label: t.navIrrigation },
     { to: '/care', label: t.navCare },
+    { to: '/assistant', label: t.navAssistant || 'AI Assistant', isAi: true },
     { to: '/fpo', label: t.navFpo },
     { to: '/pricing', label: t.navPricing },
     { to: '/about', label: t.navAbout },

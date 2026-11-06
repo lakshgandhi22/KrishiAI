@@ -23,12 +23,17 @@ import { CropCarePage } from './pages/CropCarePage';
 import { PricingPage } from './pages/PricingPage';
 import { FpoDashboardPage } from './pages/FpoDashboardPage';
 import { AboutPage } from './pages/AboutPage';
+import { AssistantPage } from './pages/AssistantPage';
+
+// Voice Assistant Component (Web Speech API)
+import { VoiceAssistant } from './components/VoiceAssistant.jsx';
 
 export default function App() {
+
   return (
     <LanguageProvider>
       <HashRouter>
-        <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-stone-800 antialiased">
+        <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-stone-800 antialiased relative">
           {/* Permanent Demo Notice on Every Page */}
           <DemoBanner />
 
@@ -44,12 +49,16 @@ export default function App() {
               <Route path="/weather" element={<WeatherDashboardPage />} />
               <Route path="/irrigation" element={<IrrigationAdvisorPage />} />
               <Route path="/care" element={<CropCarePage />} />
+              <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/pricing" element={<PricingPage />} />
               <Route path="/fpo" element={<FpoDashboardPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
+
+          {/* KrishiAI Voice Assistant (64px Floating Mic Button & Accessible Chat Panel) */}
+          <VoiceAssistant />
 
           {/* Site Footer */}
           <Footer />

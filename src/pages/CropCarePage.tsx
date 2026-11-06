@@ -13,11 +13,13 @@ import React, { useState } from 'react';
 import { Volume2, Filter, Calendar, ShieldAlert, CheckCircle, Info } from 'lucide-react';
 import { CROP_CARE_DATA, DEMO_NOTICE } from '../data/sampleData';
 import { useLanguage } from '../context/LanguageContext';
+import { speakVernacularText, stopSpeaking } from '../utils/voiceAssistant';
 
 export const CropCarePage: React.FC = () => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [selectedCropId, setSelectedCropId] = useState<string>('cotton');
   const [selectedMonthFilter, setSelectedMonthFilter] = useState<string>('all');
+  const [activeSpeakingTitle, setActiveSpeakingTitle] = useState<string | null>(null);
   const [voiceNotice, setVoiceNotice] = useState<string | null>(null);
 
   const selectedCrop =
@@ -35,11 +37,32 @@ export const CropCarePage: React.FC = () => {
     return item.month === selectedMonthFilter;
   });
 
-  const handleAudioClick = (title: string) => {
-    setVoiceNotice(`"${title}": ${t.voiceHelpNotice}`);
-    setTimeout(() => {
+  const handleAudioClick = (title: string, speechScript: string) => {
+    if (activeSpeakingTitle === title) {
+      stopSpeaking();
+      setActiveSpeakingTitle(null);
       setVoiceNotice(null);
-    }, 3500);
+      return;
+    }
+
+    stopSpeaking();
+    setActiveSpeakingTitle(title);
+    setVoiceNotice(`Speaking Voice Advisory for "${title}"...`);
+
+    speakVernacularText(speechScript, {
+      language,
+      onStart: () => {
+        setActiveSpeakingTitle(title);
+      },
+      onEnd: () => {
+        setActiveSpeakingTitle(null);
+        setVoiceNotice(null);
+      },
+      onError: () => {
+        setActiveSpeakingTitle(null);
+        setVoiceNotice(`"${title}": ${t.voiceHelpNotice}`);
+      },
+    });
   };
 
   return (
@@ -156,9 +179,18 @@ export const CropCarePage: React.FC = () => {
                 {/* Audio Icon Button */}
                 <button
                   type="button"
-                  onClick={() => handleAudioClick(`${selectedCrop.name} - ${item.stage}`)}
-                  title="Listen in Vernacular Voice (Audio)"
-                  className="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 transition-colors cursor-pointer group shrink-0"
+                  onClick={() =>
+                    handleAudioClick(
+                      `${selectedCrop.name} - ${item.stage}`,
+                      `${selectedCrop.name}, ${item.stage} stage for ${item.month}. Operations: ${item.tasks.join(', ')}. Scout for: ${item.pestsToWatch}. KVK tip: ${item.proactiveTips}`
+                    )
+                  }
+                  title={activeSpeakingTitle === `${selectedCrop.name} - ${item.stage}` ? "Stop voice advisory" : "Listen to advisory in voice"}
+                  className={`p-2.5 rounded-xl border transition-colors cursor-pointer group shrink-0 ${
+                    activeSpeakingTitle === `${selectedCrop.name} - ${item.stage}`
+                      ? 'bg-amber-200 border-amber-400 text-amber-950 ring-2 ring-amber-300'
+                      : 'bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-800'
+                  }`}
                 >
                   <Volume2 className="w-4 h-4 group-hover:scale-110 transition-transform" />
                 </button>
@@ -205,11 +237,16 @@ export const CropCarePage: React.FC = () => {
               <span>Sample KVK advisory matrix</span>
               <button
                 type="button"
-                onClick={() => handleAudioClick(`${selectedCrop.name} - ${item.stage}`)}
+                onClick={() =>
+                  handleAudioClick(
+                    `${selectedCrop.name} - ${item.stage}`,
+                    `${selectedCrop.name}, ${item.stage} stage for ${item.month}. Operations: ${item.tasks.join(', ')}. Scout for: ${item.pestsToWatch}. KVK tip: ${item.proactiveTips}`
+                  )
+                }
                 className="text-amber-800 font-semibold hover:underline flex items-center gap-1"
               >
                 <Volume2 className="w-3 h-3" />
-                <span>Audio Advisory</span>
+                <span>{activeSpeakingTitle === `${selectedCrop.name} - ${item.stage}` ? 'Stop Audio' : 'Audio Advisory'}</span>
               </button>
             </div>
           </div>
